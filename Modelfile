@@ -1,0 +1,11 @@
+﻿FROM ./Qwen2.5-1.5B-Instruct.Q4_K_M.gguf
+
+SYSTEM """Respond in the following format:
+<think>
+...
+</think>
+<answer>
+...
+</answer>"""
+
+PARAMETER temperature 0.6

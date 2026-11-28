@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="100%" role="img" aria-label="Reward landscape chart for the format and accuracy reward functions">
+  <defs>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff7a18"/>
+      <stop offset="100%" stop-color="#ff3d68"/>
+    </linearGradient>
+    <linearGradient id="fmt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffd166"/>
+      <stop offset="100%" stop-color="#ffb43d"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="560" fill="#0a0c11"/>
+  <text x="56" y="58" fill="#f4f1ea" font-family="'Segoe UI', Arial, sans-serif" font-size="22" font-weight="700">Reward landscape</text>
+  <text x="56" y="84" fill="#8e97a8" font-family="'Segoe UI', Arial, sans-serif" font-size="13.5">Total reward per completion = format reward (max 0.5) + accuracy reward (max 2.0)</text>
+
+  <!-- gridlines -->
+  <g stroke="#202836" stroke-width="1">
+    <line x1="460" y1="120" x2="460" y2="440"/>
+    <line x1="560" y1="120" x2="560" y2="440"/>
+    <line x1="660" y1="120" x2="660" y2="440"/>
+    <line x1="760" y1="120" x2="760" y2="440"/>
+    <line x1="860" y1="120" x2="860" y2="440"/>
+  </g>
+  <line x1="360" y1="120" x2="360" y2="440" stroke="#3a4456" stroke-width="1.5"/>
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="11" fill="#63718a" text-anchor="middle">
+    <text x="360" y="462">0</text>
+    <text x="460" y="462">0.5</text>
+    <text x="560" y="462">1.0</text>
+    <text x="660" y="462">1.5</text>
+    <text x="760" y="462">2.0</text>
+    <text x="860" y="462">2.5</text>
+  </g>
+  <text x="610" y="488" fill="#5d6878" font-family="'Segoe UI', Arial, sans-serif" font-size="12" text-anchor="middle">reward</text>
+
+  <!-- rows -->
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="13" fill="#b9c1cf" text-anchor="end">
+    <text x="340" y="163">All 4 tags · exact answer</text>
+    <text x="340" y="223">2 tags · exact answer</text>
+    <text x="340" y="283">All 4 tags · wrong answer</text>
+    <text x="340" y="343">No tags · number mentioned</text>
+    <text x="340" y="403">No tags · wrong answer</text>
+  </g>
+
+  <g>
+    <rect x="360" y="138" width="100" height="34" rx="4" fill="url(#fmt)"/>
+    <rect x="460" y="138" width="400" height="34" rx="4" fill="url(#acc)"/>
+    <text x="872" y="161" fill="#ffd7b0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">2.50</text>
+
+    <rect x="360" y="198" width="50" height="34" rx="4" fill="url(#fmt)"/>
+    <rect x="410" y="198" width="400" height="34" rx="4" fill="url(#acc)"/>
+    <text x="822" y="221" fill="#ffd7b0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">2.25</text>
+
+    <rect x="360" y="258" width="100" height="34" rx="4" fill="url(#fmt)"/>
+    <text x="472" y="281" fill="#ffd7b0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">0.50</text>
+
+    <rect x="360" y="318" width="100" height="34" rx="4" fill="url(#acc)"/>
+    <text x="472" y="341" fill="#ffd7b0" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">0.50</text>
+
+    <circle cx="365" cy="393" r="3" fill="#ff3d68"/>
+    <text x="378" y="398" fill="#5d6878" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">0.00</text>
+  </g>
+
+  <!-- legend -->
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="12">
+    <rect x="360" y="506" width="13" height="13" rx="3" fill="url(#fmt)"/>
+    <text x="381" y="517" fill="#8e97a8">format reward (0.125 / tag)</text>
+    <rect x="560" y="506" width="13" height="13" rx="3" fill="url(#acc)"/>
+    <text x="581" y="517" fill="#8e97a8">accuracy reward (2.0 / 0.5 / 0)</text>
+  </g>
+
+  <!-- donut panel -->
+  <line x1="920" y1="110" x2="920" y2="520" stroke="#202836"/>
+  <text x="960" y="146" fill="#f4f1ea" font-family="'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700">Format reward breakdown</text>
+
+  <g transform="translate(1050 275)" fill="none" stroke-width="26" stroke-linecap="butt">
+    <circle r="72" stroke="#ffd166" stroke-dasharray="113 452" stroke-dashoffset="0"/>
+    <circle r="72" stroke="#ffb43d" stroke-dasharray="113 452" stroke-dashoffset="-113"/>
+    <circle r="72" stroke="#ff922b" stroke-dasharray="113 452" stroke-dashoffset="-226"/>
+    <circle r="72" stroke="#ff7a18" stroke-dasharray="113 452" stroke-dashoffset="-339"/>
+  </g>
+  <text x="1050" y="268" fill="#f4f1ea" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="26" font-weight="700">0.5</text>
+  <text x="1050" y="292" fill="#8e97a8" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">max / completion</text>
+
+  <g font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" fill="#b9c1cf">
+    <text x="960" y="392">&lt;think&gt;</text>
+    <text x="1110" y="392" fill="#ffd166">0.125</text>
+    <text x="960" y="416">&lt;/think&gt;</text>
+    <text x="1110" y="416" fill="#ffb43d">0.125</text>
+    <text x="960" y="440">&lt;answer&gt;</text>
+    <text x="1110" y="440" fill="#ff922b">0.125</text>
+    <text x="960" y="464">&lt;/answer&gt;</text>
+    <text x="1110" y="464" fill="#ff7a18">0.125</text>
+  </g>
+  <text x="960" y="496" fill="#5d6878" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5">presence-only check — tag order and</text>
+  <text x="960" y="512" fill="#5d6878" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5">nesting are not verified</text>
+</svg>

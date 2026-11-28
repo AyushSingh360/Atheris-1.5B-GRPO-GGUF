@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 580" width="100%" role="img" aria-label="Atheris architecture: training pipeline and serving paths">
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141924"/>
+      <stop offset="100%" stop-color="#0d1017"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff7a18"/>
+      <stop offset="100%" stop-color="#ff3d68"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L12 6 L0 12 z" fill="#ff7a18"/>
+    </marker>
+    <marker id="arrowDim" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L12 6 L0 12 z" fill="#5d6878"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="580" fill="#0a0c11"/>
+  <rect x="24" y="24" width="1152" height="532" rx="18" fill="none" stroke="#222a38" stroke-width="1.5"/>
+
+  <!-- lane labels -->
+  <g font-family="'Segoe UI', Arial, sans-serif" font-size="13" letter-spacing="4" font-weight="600">
+    <text x="52" y="86" fill="#ff7a18">TRAINING · GOOGLE COLAB T4</text>
+    <text x="52" y="452" fill="#5d9ec9">SERVING · LOCAL / EDGE</text>
+  </g>
+  <line x1="24" y1="386" x2="1176" y2="386" stroke="#222a38" stroke-width="1.5" stroke-dasharray="6 7"/>
+
+  <!-- Stage 1 -->
+  <g>
+    <rect x="52" y="108" width="250" height="252" rx="14" fill="url(#panel)" stroke="#2c3547"/>
+    <rect x="52" y="108" width="250" height="4" rx="2" fill="#ff7a18"/>
+    <text x="76" y="146" fill="#f4f1ea" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700">1 · Base model</text>
+    <text x="76" y="174" fill="#8e97a8" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">Qwen2.5-1.5B-Instruct</text>
+    <g font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" fill="#b9c1cf">
+      <text x="76" y="208">load_in_4bit = True</text>
+      <text x="76" y="230">max_seq_length = 768</text>
+      <text x="76" y="252">fast_inference = True</text>
+      <text x="76" y="274">gpu_mem_util = 0.50</text>
+    </g>
+    <text x="76" y="308" fill="#6f7a8c" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Qwen2 architecture · 28 layers</text>
+    <text x="76" y="328" fill="#6f7a8c" font-family="'Segoe UI', Arial, sans-serif" font-size="12">hidden 1536 · GQA 12/2 heads</text>
+  </g>
+
+  <!-- Stage 2 -->
+  <g>
+    <rect x="342" y="108" width="250" height="252" rx="14" fill="url(#panel)" stroke="#2c3547"/>
+    <rect x="342" y="108" width="250" height="4" rx="2" fill="#ff7a18"/>
+    <text x="366" y="146" fill="#f4f1ea" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700">2 · LoRA adapters</text>
+    <text x="366" y="174" fill="#8e97a8" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">r = 16, α = 16</text>
+    <g font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" fill="#b9c1cf">
+      <text x="366" y="208">q_proj  k_proj  v_proj</text>
+      <text x="366" y="230">o_proj  gate_proj</text>
+      <text x="366" y="252">up_proj  down_proj</text>
+      <text x="366" y="274">grad_ckpt = unsloth</text>
+    </g>
+    <text x="366" y="308" fill="#6f7a8c" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Base weights stay frozen in</text>
+    <text x="366" y="328" fill="#6f7a8c" font-family="'Segoe UI', Arial, sans-serif" font-size="12">4-bit; only adapters train</text>
+  </g>
+
+  <!-- Stage 3 -->
+  <g>
+    <rect x="632" y="108" width="250" height="252" rx="14" fill="url(#panel)" stroke="#2c3547"/>
+    <rect x="632" y="108" width="250" height="4" rx="2" fill="#ff7a18"/>
+    <text x="656" y="146" fill="#f4f1ea" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700">3 · GRPO on GSM8K</text>
+    <text x="656" y="174" fill="#8e97a8" font-family="'JetBrains Mono', Consolas, monospace" font-size="13">trl.GRPOTrainer</text>
+    <g font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" fill="#b9c1cf">
+      <text x="656" y="208">generations/group = 4</text>
+      <text x="656" y="230">steps = 150 · lr = 5e-6</text>
+      <text x="656" y="252">batch 1 × accum 4</text>
+      <text x="656" y="274">prompt 256 / completion 384</text>
+      <text x="656" y="296">use_vllm = True</text>
+    </g>
+    <text x="656" y="330" fill="#6f7a8c" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Rewards: format + accuracy</text>
+  </g>
+
+  <!-- Stage 4 -->
+  <g>
+    <rect x="922" y="108" width="230" height="252" rx="14" fill="url(#panel)" stroke="#ff7a18" stroke-opacity="0.55"/>
+    <rect x="922" y="108" width="230" height="4" rx="2" fill="url(#edge)"/>
+    <text x="946" y="146" fill="#f4f1ea" font-family="'Segoe UI', Arial, sans-serif" font-size="17" font-weight="700">4 · Merge + quantize</text>
+    <g font-family="'JetBrains Mono', Consolas, monospace" font-size="12.5" fill="#b9c1cf">
+      <text x="946" y="184">save_pretrained_gguf(</text>
+      <text x="946" y="204">  "model_gguf",</text>
+      <text x="946" y="224">  quant="q4_k_m")</text>
+    </g>
+    <rect x="946" y="244" width="182" height="40" rx="8" fill="#ff7a18" fill-opacity="0.12" stroke="#ff7a18" stroke-opacity="0.5"/>
+    <text x="1037" y="262" fill="#ffd7b0" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">.gguf · ~986 MB</text>
+    <text x="1037" y="278" fill="#ffb27a" text-anchor="middle" font-family="'Segoe UI', Arial, sans-serif" font-size="10.5">168 Q4_K + 29 Q6_K tensors</text>
+    <text x="946" y="312" fill="#6f7a8c" font-family="'Segoe UI', Arial, sans-serif" font-size="12">Adapters folded into base</text>
+    <text x="946" y="332" fill="#6f7a8c" font-family="'Segoe UI', Arial, sans-serif" font-size="12">weights, then re-quantized</text>
+  </g>
+
+  <!-- arrows training -->
+  <g stroke="#ff7a18" stroke-width="2.2" fill="none" marker-end="url(#arrow)">
+    <path d="M302 234 H 336"/>
+    <path d="M592 234 H 626"/>
+    <path d="M882 234 H 916"/>
+  </g>
+
+  <!-- serving lane boxes -->
+  <g font-family="'Segoe UI', Arial, sans-serif">
+    <rect x="342" y="430" width="250" height="104" rx="12" fill="#0f1620" stroke="#2f4a5c"/>
+    <text x="366" y="458" fill="#9fd0ef" font-size="15" font-weight="700">Ollama</text>
+    <text x="366" y="482" fill="#8e97a8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">ollama create atheris</text>
+    <text x="366" y="502" fill="#8e97a8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">  -f Modelfile</text>
+    <text x="366" y="522" fill="#63718a" font-size="11.5">SYSTEM prompt + temp 0.6</text>
+
+    <rect x="632" y="430" width="250" height="104" rx="12" fill="#0f1620" stroke="#2f4a5c"/>
+    <text x="656" y="458" fill="#9fd0ef" font-size="15" font-weight="700">llama.cpp / Gradio</text>
+    <text x="656" y="482" fill="#8e97a8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">python atheris-space/app.py</text>
+    <text x="656" y="502" fill="#8e97a8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">n_ctx 2048 · threads 2</text>
+    <text x="656" y="522" fill="#63718a" font-size="11.5">Streams from the Hub cache</text>
+
+    <rect x="922" y="430" width="230" height="104" rx="12" fill="#0f1620" stroke="#2f4a5c"/>
+    <text x="946" y="458" fill="#9fd0ef" font-size="15" font-weight="700">Hugging Face Hub</text>
+    <text x="946" y="482" fill="#8e97a8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">AyushSingh360/</text>
+    <text x="946" y="500" fill="#8e97a8" font-family="'JetBrains Mono', Consolas, monospace" font-size="12">Atheris-1.5B-GRPO-GGUF</text>
+    <text x="946" y="522" fill="#63718a" font-size="11.5">License: AFL-3.0</text>
+  </g>
+
+  <!-- connector from stage4 down -->
+  <g fill="none" stroke="#5d6878" stroke-width="1.8">
+    <path d="M1037 360 V 405"/>
+    <path d="M467 405 H 1037"/>
+    <path d="M467 405 V 426" marker-end="url(#arrowDim)"/>
+    <path d="M757 405 V 426" marker-end="url(#arrowDim)"/>
+    <path d="M1037 405 V 426" marker-end="url(#arrowDim)"/>
+  </g>
+  <circle cx="1037" cy="405" r="5" fill="#5d6878"/>
+  <circle cx="757" cy="405" r="4" fill="#5d6878"/>
+  <circle cx="467" cy="405" r="4" fill="#5d6878"/>
+</svg>

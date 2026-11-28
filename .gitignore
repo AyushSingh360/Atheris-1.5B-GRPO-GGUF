@@ -1,0 +1,11 @@
+# Model artifacts — do not track large binary weights in git
+*.gguf
+*.bin
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+.ipynb_checkpoints/
+.DS_Store
