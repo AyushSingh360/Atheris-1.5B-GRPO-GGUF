@@ -168,10 +168,3 @@ Neither wrapper defines a stop sequence for `</answer>`, so generation may conti
 ## Known limitations
 
 - **Misleading filename / metadata.** `Qwen2.5-1.5B-Instruct.Q4_K_M.gguf` is the fine-tuned Atheris model; `general.name` was never renamed.
-- **Format is not self-enforcing.** Omit the system prompt and the tagged structure largely disappears.
-- **No stop tokens for `</answer>`.**
-- **Context mismatch** between training (768), serving (2,048) and metadata (32,768).
-- **Gameable rewards** (see above) — expect some format compliance over reasoning depth.
-- **Unpinned, platform-sensitive dependencies** — `llama-cpp-python` often needs a prebuilt wheel or local compiler on Windows; the notebook stack is Colab-version-sensitive.
-- **The Space folder is not published** — `atheris-space/` has no Space metadata/README and no live endpoint.
-- **Repo hygiene** — git history is empty (everything untracked), there is no local `.gitignore`, and the ~986 MB binary should be tracked with Git LFS.
